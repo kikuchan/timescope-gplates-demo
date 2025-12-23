@@ -2,6 +2,8 @@ import maplibregl from 'maplibre-gl';
 import { Decimal, Timescope } from 'timescope';
 import './style.css';
 
+const prefix = '/timescope-gplates-demo';
+
 const map = new maplibregl.Map({
   container: 'map',
   style: {
@@ -53,7 +55,7 @@ function setTime(time: Decimal | number | null) {
   const source = map.getSource('earth-image-source') as maplibregl.ImageSource | undefined;
   if (!source) throw new Error('No source');
 
-  const url = `/images/${t}.jpg`;
+  const url = `${prefix}/images/${t}.jpg`;
   if (source.url === url) return;
 
   const image = new Image();
@@ -70,7 +72,7 @@ function setTime(time: Decimal | number | null) {
 map.on('load', () => {
   map.addSource('earth-image-source', {
     type: 'image',
-    url: `/images/0.jpg`,
+    url: `${prefix}/images/0.jpg`,
     coordinates: imageCoordinates,
   });
   map.addLayer({
