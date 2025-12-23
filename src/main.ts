@@ -50,6 +50,8 @@ function MaToTime(ma: bigint) {
     .mul(60 * 60 * 24 * 365.25);
 }
 
+let latest_url = '';
+
 function setTime(time: Decimal | number | null) {
   const t = Math.min(Math.max(timeToMa(time), 0), 230);
   const source = map.getSource('earth-image-source') as maplibregl.ImageSource | undefined;
@@ -57,14 +59,17 @@ function setTime(time: Decimal | number | null) {
 
   const url = `${prefix}/images/${t}.jpg`;
   if (source.url === url) return;
+  latest_url = url;
 
   const image = new Image();
   image.crossOrigin = 'anonymous';
   image.onload = () => {
-    source.updateImage({
-      url,
-      coordinates: imageCoordinates,
-    });
+    if (latest_url === url) {
+      source.updateImage({
+        url,
+        coordinates: imageCoordinates,
+      });
+    }
   };
   image.src = url;
 }
